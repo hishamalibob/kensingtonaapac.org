@@ -9,17 +9,6 @@ X-WR-CALDESC:Dates from kensingtonaapac.org
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:aapac-playdate-2026-12-07@kensingtonaapac.org
-DTSTAMP:20261121T200000Z
-DTSTART:20261208T000000Z
-DTEND:20261208T013000Z
-SUMMARY:Kensington AAPAC family playdate
-DESCRIPTION:Kids play\, grown-ups connect. Details go to AAPAC families by 
- email. Questions: hello@kensingtonaapac.org
-URL:https://kensingtonaapac.org/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:kcsd-board-2026-12-10@kensingtonaapac.org
 DTSTAMP:20261121T200000Z
 DTSTART:20261211T030000Z
@@ -34,15 +23,19 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:aapac-meeting-2026-12-14@kensingtonaapac.org
-DTSTAMP:20261121T200000Z
+DTSTAMP:20261203T012000Z
+LAST-MODIFIED:20261203T012000Z
+SEQUENCE:1
 DTSTART:20261215T000000Z
 DTEND:20261215T010000Z
-SUMMARY:Kensington AAPAC meeting with Principal Jordan
-LOCATION:Kensington Elementary School\, 90 Highland Boulevard\, Kensington\
- , CA 94708
+SUMMARY:Kensington AAPAC meeting with Principal Jordan\, and family playdat
+ e
+LOCATION:School library\, Kensington Elementary School\, 90 Highland Boulev
+ ard\, Kensington\, CA 94708
 DESCRIPTION:First of four AAPAC meetings with the principal this school yea
- r. Agenda and notes: https://kensingtonaapac.org/#dates. Questions: hello@
- kensingtonaapac.org
+ r. Kids are welcome\, and we are planning play time for them while the gro
+ wn-ups meet. Agenda and notes: https://kensingtonaapac.org/#dates. Questio
+ ns: hello@kensingtonaapac.org
 URL:https://kensingtonaapac.org/
 STATUS:CONFIRMED
 END:VEVENT
