@@ -23,19 +23,18 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:aapac-meeting-2026-12-14@kensingtonaapac.org
-DTSTAMP:20261203T012000Z
-LAST-MODIFIED:20261203T012000Z
-SEQUENCE:1
+DTSTAMP:20261205T003000Z
+LAST-MODIFIED:20261205T003000Z
+SEQUENCE:2
 DTSTART:20261215T000000Z
 DTEND:20261215T010000Z
-SUMMARY:Kensington AAPAC meeting with Principal Jordan\, and family playdat
- e
+SUMMARY:Kensington AAPAC meeting with Principal Jordan
 LOCATION:School library\, Kensington Elementary School\, 90 Highland Boulev
  ard\, Kensington\, CA 94708
 DESCRIPTION:First of four AAPAC meetings with the principal this school yea
- r. Kids are welcome\, and we are planning play time for them while the gro
- wn-ups meet. Agenda and notes: https://kensingtonaapac.org/#dates. Questio
- ns: hello@kensingtonaapac.org
+ r. Kids are welcome. The kindergarten yard is open for supervised play fro
+ m 3:50 PM\, with a few parents watching. Agenda and notes: https://kensing
+ tonaapac.org/#dates. Questions: hello@kensingtonaapac.org
 URL:https://kensingtonaapac.org/
 STATUS:CONFIRMED
 END:VEVENT
