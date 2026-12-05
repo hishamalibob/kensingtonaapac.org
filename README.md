@@ -4,7 +4,7 @@ Source for kensingtonaapac.org, the site of the African American Parent Advisory
 
 ## Files
 
-- index.html: the whole site, one page.
+- index.html: the whole site, one page. The front page is short. The detail sits in rows under "More about AAPAC" that open when clicked. Each row is a details element with class="fold" and an id (dates, february, join, this-week, about, help), so older links such as kensingtonaapac.org/#dates still land in the right place and open the row.
 - photos/: Ruby Bridges Walk photos by Ittai Shiu, at 480, 800 and 1600 pixels wide, in WebP and JPG.
 - fonts/: Young Serif, Source Serif 4 and Figtree (SIL Open Font License), served from this site.
 - calendar.ics: the AAPAC calendar people subscribe to (Google, Apple, Outlook). Add or change an event here and subscribers get it on their own.
@@ -17,11 +17,11 @@ Source for kensingtonaapac.org, the site of the African American Parent Advisory
 
 ## Weekly update (about ten minutes)
 
-1. In index.html, find the section with id="this-week".
-2. Change the eyebrow line ("Week of ...").
+1. In index.html, find the row with id="this-week" ("This week’s update").
+2. Change the date line ("Week of ...").
 3. Add the newest line at the top of "What we did". Keep what is public: no private conversations, no names of families or children.
 4. Rewrite "What comes next", each item with its "Why".
-5. In "Coming up" and "Dates", add new items. Each dated item carries data-until="YYYY-MM-DD" and hides itself after that day; data-from="YYYY-MM-DD" makes an item appear from that day. "Coming up" shows the next three. "What we did" shows the latest five and folds the rest behind a button on its own.
+5. In "Coming up" and "Dates", add new items. Each dated item carries data-until="YYYY-MM-DD" and hides itself after that day; data-from="YYYY-MM-DD" makes an item appear from that day. "Coming up" on the front page shows the next two AAPAC dates; other public meetings go in the "Dates and calendar" row only. "What we did" shows the latest five and folds the rest behind a button on its own.
 6. Add any new AAPAC date to calendar.ics too (give it a new UID; keep times in UTC).
 7. Change the "Updated" date in the footer and the lastmod date in sitemap.xml.
 

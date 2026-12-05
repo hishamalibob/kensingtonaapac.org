@@ -168,7 +168,6 @@ h3 { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; line-hei
 .more-btn { margin-top: 10px; font-family: var(--font-ui); font-weight: 700; font-size: 0.92rem; color: var(--green); background: transparent; border: 1.5px solid var(--green); border-radius: 999px; min-height: 44px; padding: 8px 16px; cursor: pointer; }
 .more-btn:hover { background: var(--tint); }
 .faq { margin-top: 34px; }
-.card.tip { margin-top: 22px; }
 .plan li { background: var(--tint); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
 .plan .tag { display: inline-block; font-family: var(--font-ui); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--green); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
 .plan li + li { margin-top: 12px; }
@@ -516,6 +515,54 @@ footer a { color: var(--on-deep); }
 @keyframes pan { from { transform: scale(1.12) translateY(-4%); } to { transform: scale(1.12) translateY(4%); } }
 @keyframes draw-y { from { transform: scaleY(0); } to { transform: none; } }
 
+.statement p.with { font-family: var(--font-text); font-size: 1.04rem; line-height: 1.55; max-width: 36em; margin-top: 20px; opacity: .9; text-wrap: pretty; }
+
+/* Read-more rows: the front page stays short, and each row opens in place */
+.more-head { margin-bottom: 24px; }
+.folds { border: 1px solid var(--rule); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); overflow: hidden; overflow: clip; }
+details.fold { border-top: 1px solid var(--rule); border-bottom: 0; }
+details.fold:first-child { border-top: 0; }
+.fold > summary { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 18px; row-gap: 3px; padding: 18px 18px 18px 20px; min-height: 0; font-weight: 400; }
+.fold > summary::after { position: static; grid-column: 2; grid-row: 1 / span 2; content: "+"; display: grid; place-items: center; width: 38px; height: 38px; border: 1.5px solid var(--rule); border-radius: 999px; font-family: var(--font-ui); font-size: 1.35rem; font-weight: 500; line-height: 1; color: var(--green); background: var(--paper); }
+.fold[open] > summary::after { content: "\2212"; }
+details.fold[open] details:not([open]) > summary::after { content: "+"; }
+.fold-t { grid-column: 1; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.2rem, 3.8vw, 1.45rem); line-height: 1.2; color: var(--ink); }
+.fold-s { grid-column: 1; font-family: var(--font-text); font-size: 0.98rem; line-height: 1.45; color: var(--soft); }
+.fold > summary:hover { background: var(--tint); }
+.fold > summary:hover .fold-t { color: var(--green); }
+.fold > summary:focus-visible { outline-offset: -3px; border-radius: 14px; }
+.fold[open] > summary { background: var(--tint); border-bottom: 1px solid var(--rule); }
+details.fold > .fold-body { max-width: none; padding: 24px 20px 30px; }
+.fold-body > :first-child, .fold-body > .band > :first-child { margin-top: 0; }
+.fold-date { font-family: var(--font-ui); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+.fold-date + .lede { margin-top: 0; }
+.fold-h { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 3.8vw, 1.5rem); line-height: 1.2; }
+.fold .band { border-radius: 16px; padding: 30px 22px 32px; }
+.fold .band::before { height: 5px; }
+details#dates { background: none; }
+#join > .fold-body { background: var(--tint); }
+#share { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--rule); }
+@media (min-width: 700px) {
+  .fold > summary { padding: 22px 24px 22px 28px; }
+  details.fold > .fold-body { padding: 30px 28px 38px; }
+  .fold .band { padding: 38px 34px 40px; }
+}
+@media screen {
+  main > section .eyebrow::after { content: none; }
+  #dates > .fold-body { background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 20px 20px, var(--tint); }
+  .fold > summary::after { transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+  .fold > summary:hover::after { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+}
+@media print {
+  .folds { border: 0; box-shadow: none; }
+  .fold > summary { padding: 10px 0 4px; background: none !important; border: 0 !important; }
+  .fold > summary::after, .more-head .lede { display: none; }
+  details.fold > .fold-body { padding: 4px 0 12px; background: none !important; }
+  .fold .band { padding: 0; }
+  .print-brief #join, .print-brief .more-head, .print-brief .fold-s { display: none !important; }
+  .print-brief details.fold { border: 0; }
+}
+
 .print-row { margin-top: 14px; }
 .print-row button { font-family: var(--font-ui); cursor: pointer; background: transparent; }
 .print-foot { display: none; }
@@ -596,13 +643,11 @@ footer a { color: var(--on-deep); }
     </a>
     <nav aria-label="Sections">
       <ul>
-        <li><a href="#this-week">This week</a></li>
         <li><a href="#dates">Dates</a></li>
         <li><a href="#february">Black History Month</a></li>
-        <li class="nav-share"><a href="#share">Share ideas</a></li>
         <li><a href="#photos">Photos</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#help">Get help</a></li>
+        <li class="nav-share"><a href="#share">Share ideas</a></li>
       </ul>
     </nav>
     <a class="btn primary head-cta" href="#share">Share your ideas</a>
@@ -615,7 +660,7 @@ footer a { color: var(--on-deep); }
     <div class="wrap">
       <div>
         <h1>Working together for <span class="hl">every child</span> at&nbsp;Kensington.</h1>
-        <p class="intro">We are parents and caregivers who make up Kensington Elementary’s African American Parent Advisory Council. We support one another’s children, welcome new families, and work alongside the principal and staff so the school hears from Black families early.</p>
+        <p class="intro">We are parents and caregivers at Kensington Elementary. We look out for one another’s children, welcome new families, and work side by side with our principal, teachers and staff.</p>
         <p class="go"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScklE4NMaAyp9EZCpc3yJ_Gf9DlY2BzbIJt5dyBtTvbOxYHVw/viewform" target="_blank" rel="noopener">Share your ideas<span class="sr-only"> (opens in a new tab)</span></a><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeUNwGSZ4dnDfI4pCELUJx-YYnWdaFLD6mLoXSEh0PaAme2sg/viewform" target="_blank" rel="noopener">Sign up for updates<span class="sr-only"> (opens in a new tab)</span></a></p>
         <ul class="creds">
           <li>Follows the district’s AAPAC model</li>
@@ -625,14 +670,13 @@ footer a { color: var(--on-deep); }
       </div>
       <aside class="next" aria-labelledby="next-h">
         <h2 id="next-h">Coming up</h2>
-        <ul data-max="3">
-          <li data-until="2026-12-10"><span class="when">Thu, Dec 10 · 7:00 PM</span><span class="what">Community services district board meeting</span><span class="detail">Kensington Community Center, 59 Arlington Avenue, or Zoom.</span></li>
+        <ul data-max="2">
           <li data-until="2026-12-14"><span class="when">Mon, Dec 14 · 4:00 PM</span><span class="what">AAPAC meets with Principal Jordan</span><span class="detail">In the school library. The first of four meetings this school year. Kids are welcome, and the kindergarten yard is open for supervised play from 3:50.</span></li>
           <li data-until="2027-01-25"><span class="when">Mon, Jan 25 · 4:00 PM</span><span class="what">AAPAC meets with Principal Jordan</span><span class="detail">The second of four this school year. AAPAC families get details by email.</span></li>
           <li data-until="2027-03-15"><span class="when">Mon, Mar 15 · 4:00 PM</span><span class="what">AAPAC meets with Principal Jordan</span><span class="detail">The third of four this school year. AAPAC families get details by email.</span></li>
           <li data-until="2027-05-10"><span class="when">Mon, May 10 · 4:00 PM</span><span class="what">AAPAC meets with Principal Jordan</span><span class="detail">The last of four this school year. AAPAC families get details by email.</span></li>
         </ul>
-        <p class="next-more"><a href="#calendar">Add these dates to your calendar</a></p>
+        <p class="next-more"><a href="#dates">All dates and calendar</a></p>
       </aside>
       <script>
       (function () {
@@ -641,7 +685,7 @@ footer a { color: var(--on-deep); }
         var shown = 0;
         [].slice.call(box.querySelectorAll("li[data-until]")).forEach(function (li) {
           var diff = Math.round((day(li.getAttribute("data-until")) - today) / 86400000);
-          if (diff < 0 || shown >= 3) { li.hidden = true; return; }
+          if (diff < 0 || shown >= 2) { li.hidden = true; return; }
           shown += 1;
           if (diff <= 1) { var b = document.createElement("span"); b.className = "soon"; b.textContent = diff === 0 ? "Today" : "Tomorrow"; li.querySelector(".when").insertBefore(b, li.querySelector(".when").firstChild); }
         });
@@ -651,140 +695,15 @@ footer a { color: var(--on-deep); }
     </div>
   </div>
 
-  <section class="block" id="this-week" aria-labelledby="week-h">
-    <div class="wrap">
-      <p class="eyebrow">Week of November 30, 2026</p>
-      <h2 class="title" id="week-h">What we did, what comes next, and why</h2>
-      <p class="lede">We post a short update here each week so any family can see where things stand without having been in the room.</p>
-      <p class="print-row" hidden><button type="button" class="chip quiet" data-print>Print a one-page copy</button></p>
-      <div class="cols two wide">
-        <div>
-          <h3>What comes next</h3>
-          <ul class="plan">
-            <li><span class="tag">Mon, Dec 14</span><span class="what">Our first meeting with the principal</span><span class="why"><b>Why</b>West Contra Costa Unified asks each school’s AAPAC to meet through the year and advise the principal and the School Site Council. We want Black families’ experiences heard before decisions are made. Kids can play in the kindergarten yard with a few parents watching, so more families can take part. We are building the agenda with Principal Jordan and will post it here, with a short summary within a week after.</span></li>
-            <li><span class="tag">Now through February</span><span class="what">Planning Black History Month</span><span class="why"><b>Why</b>Good guest readers, artists and assemblies book months ahead. We want February shaped by families, so we are asking for ideas first.</span></li>
-            <li><span class="tag">Ongoing</span><span class="what">Following through on campus safety, and on the harm itself</span><span class="why"><b>Why</b>At the town hall, families asked the district for a decision, a timeline and a written plan for the campus. Families have also asked that the people most affected stay at the center. We are pursuing both, with the district and alongside other Kensington parents.</span></li>
-            <li><span class="tag">Next: Thu, Dec 10</span><span class="what">Showing up at public meetings</span><span class="why"><b>Why</b>Decisions about our campus and our neighborhood are made at the school board and the community services district. Both take public comment.</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>What we did</h3>
-          <ul class="did">
-            <li><span class="d">Dec 4</span><span>Principal Jordan invited every family of a Black or African American student to our December 14 meeting, and confirmed that kids can play in the kindergarten yard while we meet.</span></li>
-            <li><span class="d">Dec 4</span><span>Joined Principal Jordan and other parent leaders to plan the next steps in the school’s anti-racism work.</span></li>
-            <li><span class="d">Dec 2</span><span>Moved our family playdate to Monday, December 14, the same afternoon as our first meeting with the principal.</span></li>
-            <li><span class="d">Nov 30</span><span>The school’s weekly message invited families to our December 14 meeting.</span></li>
-            <li><span class="d">Nov 21</span><span>Opened a short form for Black History Month ideas and volunteers. <a href="#share">Share yours</a>.</span></li>
-            <li><span class="d">Nov 20</span><span>Families chose Monday, December 7 for our next playdate.</span></li>
-            <li><span class="d">Nov 19</span><span>Principal Jordan confirmed four AAPAC meetings for this school year.</span></li>
-            <li><span class="d">Nov 17</span><span>The district held a town hall on October’s incident and campus safety. <a href="https://www.youtube.com/watch?v=2A9MM5MDBXY" target="_blank" rel="noopener">Watch the recording<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
-            <li><span class="d">Nov 13</span><span>Students, families, neighbors and local leaders walked up the hill together for the Ruby Bridges Walk. <a href="#photos">See the photos</a>.</span></li>
-            <li><span class="d">Nov 12</span><span>Families spoke at the community services district board meeting.</span></li>
-            <li><span class="d">Oct 23</span><span>Met with the district’s school climate team.</span></li>
-            <li><span class="d">Oct 21</span><span>Met with Principal Jordan and gave her families’ questions in writing.</span></li>
-            <li><span class="d">Oct 18</span><span>Marched in the Kensington Parade with our banner.</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="block" id="dates" aria-labelledby="dates-h">
-    <div class="wrap">
-      <p class="eyebrow">Dates</p>
-      <h2 class="title" id="dates-h">Meetings worth putting on your calendar</h2>
-      <div class="subscribe" id="calendar">
-        <p><b>Get every AAPAC date on your calendar.</b> Subscribe once and new dates appear on their own.</p>
-        <p class="sub-links"><a class="chip" href="https://calendar.google.com/calendar/render?cid=webcal://kensingtonaapac.org/calendar.ics" target="_blank" rel="noopener">Google Calendar<span class="sr-only"> (opens in a new tab)</span></a><a class="chip" href="webcal://kensingtonaapac.org/calendar.ics">Apple or Outlook</a><a class="chip quiet" href="calendar.ics" download>Download</a></p>
-      </div>
-      <div class="cols two">
-        <div class="card">
-          <h3>AAPAC</h3>
-          <ul class="dates">
-            <li data-until="2026-12-14"><span class="when">Mon, Dec 14 · 4:00 to 5:00 PM</span><span class="what">AAPAC meeting with Principal Jordan</span><span class="detail">In the school library at Kensington Elementary, with Ardarius McDonald, the district’s Coordinator of African American Achievement. Kids are welcome. The kindergarten yard is open for supervised play from 3:50, with a few parents watching. Please sign in when you arrive.</span></li>
-            <li data-until="2027-05-10" data-series="2027-01-25,2027-03-15,2027-05-10"><span class="when">Mondays · 4:00 to 5:00 PM</span><span class="what">Three more meetings with the principal</span><span class="detail">January 25, March 15 and May 10, at Kensington Elementary.</span></li>
-            <li data-from="2027-05-11"><span class="when">Next school year</span><span class="what">New dates coming</span><span class="detail">We will post next year’s meetings here. AAPAC families also get them by email.</span></li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Public meetings</h3>
-          <ul class="dates">
-            <li data-until="2026-12-10"><span class="when">Thu, Dec 10 · 7:00 PM</span><span class="what">Kensington Community Services District board</span><span class="detail">Kensington Community Center, 59 Arlington Avenue, or Zoom. This board oversees Kensington Police and the park beside our school, and it meets on the second Thursday of each month. <a href="https://www.kppcsd.org/board-meetings" target="_blank" rel="noopener">Agendas and Zoom links<span class="sr-only"> (opens in a new tab)</span></a>.</span><span class="cal">Add to calendar: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kensington%20Community%20Services%20District%20board%20meeting&amp;dates=20261211T030000Z/20261211T050000Z&amp;details=Open%20to%20the%20public%2C%20in%20person%20or%20on%20Zoom.%20Agenda%20and%20Zoom%20link%3A%20https%3A%2F%2Fwww.kppcsd.org%2Fboard-meetings&amp;location=Kensington%20Community%20Center%2C%2059%20Arlington%20Avenue%2C%20Kensington%2C%20CA%2094707" target="_blank" rel="noopener">Google<span class="sr-only"> (opens in a new tab)</span></a> · <a href="kcsd-board-2026-12-10.ics" download>Apple or Outlook</a></span></li>
-            <li data-from="2026-12-11"><span class="when">Second Thursday of each month</span><span class="what">Kensington Community Services District board</span><span class="detail">Kensington Community Center, 59 Arlington Avenue, or Zoom. This board oversees Kensington Police and the park beside our school. <a href="https://www.kppcsd.org/board-meetings" target="_blank" rel="noopener">Agendas, times and Zoom links<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
-            <li><span class="when">Evenings · 6:30 PM</span><span class="what">West Contra Costa Unified Board of Education</span><span class="detail">Lovonya DeJean Middle School, 3400 Macdonald Avenue, Richmond. Anyone may speak during public comment. <a href="https://www.wccusd.net/about-us/our-board/our-board-home" target="_blank" rel="noopener">Dates and agendas<span class="sr-only"> (opens in a new tab)</span></a> are on the district’s site.</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="record">
-        <h3 id="record-h">Agendas and notes, 2026-27</h3>
-        <p>We post each meeting’s agenda here the week before and a short summary within a week after, so families who can’t be there still know what was discussed and decided.</p>
-        <ul class="record-list">
-          <li><span class="m">Mon, Dec 14</span><span class="s">Agenda coming</span><span class="s">Notes by Dec 21</span></li>
-          <li><span class="m">Mon, Jan 25</span><span class="s">Agenda by Jan 18</span><span class="s">Notes by Feb 1</span></li>
-          <li><span class="m">Mon, Mar 15</span><span class="s">Agenda by Mar 8</span><span class="s">Notes by Mar 22</span></li>
-          <li><span class="m">Mon, May 10</span><span class="s">Agenda by May 3</span><span class="s">Notes by May 17</span></li>
-        </ul>
-      </div>
-      <p class="note">If childcare, a ride or interpretation would help you take part, tell us and we will work on it.</p>
-    </div>
-  </section>
 
-  <section class="band" id="february" aria-labelledby="feb-h">
-    <div class="wrap">
-      <p class="eyebrow">February 2027</p>
-      <h2 class="title" id="feb-h">Black History Month, planned with families</h2>
-      <p class="lede">We are starting early so February belongs to the whole school. Nothing is booked yet. These are the ideas on the table, and we will bring families’ thoughts to Principal Jordan in December.</p>
-      <p class="theme"><small>This year’s national theme</small><q>From Black Print Culture to Digital Blackness</q></p>
-      <ul class="ideas">
-        <li><b>A read-in with guest readers</b><span>Neighbors, elders and local leaders reading in classrooms.</span></li>
-        <li><b>A visiting author or artist</b><span>Someone our students can meet, question and learn from.</span></li>
-        <li><b>Music and dance</b><span>An assembly that gets every grade moving.</span></li>
-        <li><b>Students as publishers</b><span>Student writing and art on the theme, shared with the community.</span></li>
-        <li><b>A family outing</b><span>Oakland’s Black Joy Parade, Sunday, February 28, at noon.</span></li>
-        <li><b>Your idea</b><span>Tell us what would make the month meaningful for your child.</span></li>
-      </ul>
-      <h3 class="road-h">How February comes together</h3>
-      <ol class="road">
-        <li><b>Now</b><span>Families share ideas and offer to help.</span></li>
-        <li><b>Mon, Dec 14</b><span>We bring families’ ideas to Principal Jordan.</span></li>
-        <li><b>January</b><span>We line up readers, guests and volunteers.</span></li>
-        <li><b>February</b><span>Black History Month at Kensington.</span></li>
-      </ol>
-      <p class="go"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScklE4NMaAyp9EZCpc3yJ_Gf9DlY2BzbIJt5dyBtTvbOxYHVw/viewform" target="_blank" rel="noopener">Share an idea or volunteer<span class="sr-only"> (opens in a new tab)</span></a></p>
-    </div>
-  </section>
 
-  <section class="block" id="share" aria-labelledby="share-h">
-    <div class="wrap">
-      <div class="cols two wide">
-        <div>
-          <p class="eyebrow">Your voice</p>
-          <h2 class="title" id="share-h">Tell us what you think, and how you would like to help</h2>
-          <p class="lede">One short form, about two minutes. Answer as much or as little as you like. We read every response, we never publish names, and we never name children.</p>
-          <p class="go"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScklE4NMaAyp9EZCpc3yJ_Gf9DlY2BzbIJt5dyBtTvbOxYHVw/viewform" target="_blank" rel="noopener">Open the form<span class="sr-only"> (opens in a new tab)</span></a></p>
-          <div class="contact">
-            <span>Prefer to write?</span>
-            <span class="mail"><a href="mailto:hello@kensingtonaapac.org" id="email-value">hello@kensingtonaapac.org</a><button class="copy" type="button" data-copy="email-value">Copy</button></span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>What the form asks</h3>
-          <ol class="ask">
-            <li>What would make Black History Month meaningful for your child and for the school</li>
-            <li>How you would like to help: reading to a class, planning, setting up, sharing a skill or a story</li>
-            <li>When you are usually free</li>
-            <li>Anything else you want AAPAC to work on this year</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="block" id="photos" aria-labelledby="photos-h">
     <div class="wrap">
       <p class="eyebrow">November 13, 2026</p>
       <h2 class="title" id="photos-h">The Ruby Bridges Walk</h2>
-      <p class="lede">On November 14, 1960, six-year-old Ruby Bridges walked into a school in New Orleans that had never admitted a Black child. This year our students walked up the hill together in her honor, with families, neighbors and local leaders beside them.</p>
+      <p class="lede">In 1960, six-year-old Ruby Bridges walked into a school in New Orleans that had never admitted a Black child. This year our students walked up the hill together in her honor, with families and neighbors beside them.</p>
       <div class="gallery">
         <figure><a href="photos/walk-1-banner-1600.jpg"><picture><source type="image/webp" srcset="photos/walk-1-banner-480.webp 480w, photos/walk-1-banner-800.webp 800w, photos/walk-1-banner-1600.webp 1600w" sizes="(min-width: 1080px) 520px, (min-width: 700px) 50vw, 100vw"><img src="photos/walk-1-banner-800.jpg" srcset="photos/walk-1-banner-480.jpg 480w, photos/walk-1-banner-800.jpg 800w, photos/walk-1-banner-1600.jpg 1600w" sizes="(min-width: 1080px) 520px, (min-width: 700px) 50vw, 100vw" width="1600" height="1066" alt="Children carry a purple banner reading Kensington Elementary, Ruby Bridges Walk to School Day, with a crowd of families behind them." decoding="async"></picture></a><figcaption>Students lead the Ruby Bridges Walk to School.</figcaption></figure>
         <figure><a href="photos/walk-2-story-1600.jpg"><picture><source type="image/webp" srcset="photos/walk-2-story-480.webp 480w, photos/walk-2-story-800.webp 800w, photos/walk-2-story-1600.webp 1600w" sizes="(min-width: 1080px) 520px, 50vw"><img src="photos/walk-2-story-800.jpg" srcset="photos/walk-2-story-480.jpg 480w, photos/walk-2-story-800.jpg 800w, photos/walk-2-story-1600.jpg 1600w" sizes="(min-width: 1080px) 520px, 50vw" width="1600" height="1066" loading="lazy" alt="A parent reads a picture book into a microphone while students sit on the floor and families stand behind them." decoding="async"></picture></a><figcaption>A Kensington parent reads <cite>I Am Ruby Bridges</cite> at Arlington Community Church.</figcaption></figure>
@@ -812,26 +731,150 @@ footer a { color: var(--on-deep); }
     <div class="wrap">
       <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
       <p>Our hope is that every child at Kensington, including every Black child, feels known, safe and proud at school.</p>
+      <p class="with">We are grateful to do this work alongside Principal Jordan and the Kensington staff, the PTA, the Kensington Education Foundation and the Culture and Community Coalition.</p>
     </div>
   </div>
 
-  <section class="block start" id="join" aria-labelledby="join-h">
+  <section class="block" id="more" aria-labelledby="more-h">
     <div class="wrap">
-      <p class="eyebrow">Join us</p>
-      <h2 class="title" id="join-h">New here? Three ways to start</h2>
+      <div class="more-head">
+        <h2 class="title" id="more-h">More about AAPAC</h2>
+        <p class="lede">Open any of these to read more.</p>
+      </div>
+      <div class="folds">
+        <details class="fold" id="dates">
+          <summary><h3 class="fold-t">Dates and calendar</h3><span class="fold-s">Four meetings with the principal this year. Add them to your calendar.</span></summary>
+          <div class="fold-body">
+      <div class="subscribe" id="calendar">
+        <p><b>Get every AAPAC date on your calendar.</b> Subscribe once and new dates appear on their own.</p>
+        <p class="sub-links"><a class="chip" href="https://calendar.google.com/calendar/render?cid=webcal://kensingtonaapac.org/calendar.ics" target="_blank" rel="noopener">Google Calendar<span class="sr-only"> (opens in a new tab)</span></a><a class="chip" href="webcal://kensingtonaapac.org/calendar.ics">Apple or Outlook</a><a class="chip quiet" href="calendar.ics" download>Download</a></p>
+      </div>
+      <div class="cols two">
+        <div class="card">
+          <h3>AAPAC</h3>
+          <ul class="dates">
+            <li data-until="2026-12-14"><span class="when">Mon, Dec 14 · 4:00 to 5:00 PM</span><span class="what">AAPAC meeting with Principal Jordan</span><span class="detail">In the school library at Kensington Elementary, with Ardarius McDonald, the district’s Coordinator of African American Achievement. Kids are welcome. The kindergarten yard is open for supervised play from 3:50, with a few parents watching. Please sign in when you arrive.</span></li>
+            <li data-until="2027-05-10" data-series="2027-01-25,2027-03-15,2027-05-10"><span class="when">Mondays · 4:00 to 5:00 PM</span><span class="what">Three more meetings with the principal</span><span class="detail">January 25, March 15 and May 10, at Kensington Elementary.</span></li>
+            <li data-from="2027-05-11"><span class="when">Next school year</span><span class="what">New dates coming</span><span class="detail">We will post next year’s meetings here. AAPAC families also get them by email.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Public meetings</h3>
+          <ul class="dates">
+            <li data-until="2026-12-10"><span class="when">Thu, Dec 10 · 7:00 PM</span><span class="what">Kensington Community Services District board</span><span class="detail">Kensington Community Center, 59 Arlington Avenue, or Zoom. This board oversees Kensington Police and the park beside our school, and it meets on the second Thursday of each month. <a href="https://www.kppcsd.org/board-meetings" target="_blank" rel="noopener">Agendas and Zoom links<span class="sr-only"> (opens in a new tab)</span></a>.</span><span class="cal">Add to calendar: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kensington%20Community%20Services%20District%20board%20meeting&amp;dates=20261211T030000Z/20261211T050000Z&amp;details=Open%20to%20the%20public%2C%20in%20person%20or%20on%20Zoom.%20Agenda%20and%20Zoom%20link%3A%20https%3A%2F%2Fwww.kppcsd.org%2Fboard-meetings&amp;location=Kensington%20Community%20Center%2C%2059%20Arlington%20Avenue%2C%20Kensington%2C%20CA%2094707" target="_blank" rel="noopener">Google<span class="sr-only"> (opens in a new tab)</span></a> · <a href="kcsd-board-2026-12-10.ics" download>Apple or Outlook</a></span></li>
+            <li data-from="2026-12-11"><span class="when">Second Thursday of each month</span><span class="what">Kensington Community Services District board</span><span class="detail">Kensington Community Center, 59 Arlington Avenue, or Zoom. This board oversees Kensington Police and the park beside our school. <a href="https://www.kppcsd.org/board-meetings" target="_blank" rel="noopener">Agendas, times and Zoom links<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
+            <li><span class="when">Evenings · 6:30 PM</span><span class="what">West Contra Costa Unified Board of Education</span><span class="detail">Lovonya DeJean Middle School, 3400 Macdonald Avenue, Richmond. Everyone is welcome. <a href="https://www.wccusd.net/about-us/our-board/our-board-home" target="_blank" rel="noopener">Dates and agendas<span class="sr-only"> (opens in a new tab)</span></a> are on the district’s site.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="record">
+        <h3 id="record-h">Agendas and notes, 2026-27</h3>
+        <p>We post each meeting’s agenda here the week before and a short summary within a week after, so families who can’t be there still know what was discussed and decided.</p>
+        <ul class="record-list">
+          <li><span class="m">Mon, Dec 14</span><span class="s">Agenda coming</span><span class="s">Notes by Dec 21</span></li>
+          <li><span class="m">Mon, Jan 25</span><span class="s">Agenda by Jan 18</span><span class="s">Notes by Feb 1</span></li>
+          <li><span class="m">Mon, Mar 15</span><span class="s">Agenda by Mar 8</span><span class="s">Notes by Mar 22</span></li>
+          <li><span class="m">Mon, May 10</span><span class="s">Agenda by May 3</span><span class="s">Notes by May 17</span></li>
+        </ul>
+      </div>
+      <p class="note">If childcare, a ride or interpretation would help you take part, tell us and we will work on it.</p>
+          </div>
+        </details>
+        <details class="fold" id="february">
+          <summary><h3 class="fold-t">Black History Month</h3><span class="fold-s">We are planning February with families. See the ideas and add yours.</span></summary>
+          <div class="fold-body">
+      <div class="band">
+      <p class="lede">We are starting early so February belongs to the whole school. Nothing is booked yet. These are the ideas so far, and we will bring families’ thoughts to Principal Jordan in December so we can plan it together.</p>
+      <p class="theme"><small>This year’s national theme</small><q>From Black Print Culture to Digital Blackness</q></p>
+      <ul class="ideas">
+        <li><b>A read-in with guest readers</b><span>Neighbors, elders and local leaders reading in classrooms.</span></li>
+        <li><b>A visiting author or artist</b><span>Someone our students can meet, question and learn from.</span></li>
+        <li><b>Music and dance</b><span>An assembly that gets every grade moving.</span></li>
+        <li><b>Students as publishers</b><span>Student writing and art on the theme, shared with the community.</span></li>
+        <li><b>A family outing</b><span>Oakland’s Black Joy Parade, Sunday, February 28, at noon.</span></li>
+        <li><b>Your idea</b><span>Tell us what would make the month meaningful for your child.</span></li>
+      </ul>
+      <h3 class="road-h">How February comes together</h3>
+      <ol class="road">
+        <li><b>Now</b><span>Families share ideas and offer to help.</span></li>
+        <li><b>Mon, Dec 14</b><span>We bring families’ ideas to Principal Jordan.</span></li>
+        <li><b>January</b><span>We line up readers, guests and volunteers.</span></li>
+        <li><b>February</b><span>Black History Month at Kensington.</span></li>
+      </ol>
+      <p class="go"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScklE4NMaAyp9EZCpc3yJ_Gf9DlY2BzbIJt5dyBtTvbOxYHVw/viewform" target="_blank" rel="noopener">Share an idea or volunteer<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+          </div>
+        </details>
+        <details class="fold" id="join">
+          <summary><h3 class="fold-t">Get involved</h3><span class="fold-s">Three easy ways to start, and a short form for your ideas.</span></summary>
+          <div class="fold-body">
       <p class="lede">AAPAC is open to every family, and coming once still helps.</p>
       <ol class="steps">
         <li><b>Get the updates</b><span>Sign up and we will keep you posted on dates, meeting notes and ways to help.</span><a class="chip step-act" href="https://docs.google.com/forms/d/e/1FAIpQLSeUNwGSZ4dnDfI4pCELUJx-YYnWdaFLD6mLoXSEh0PaAme2sg/viewform" target="_blank" rel="noopener">Sign up for updates<span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><b>Come to the next gathering</b><span data-next>AAPAC meets with Principal Jordan, Mon, Dec&nbsp;14 at 4:00&nbsp;PM.</span><a class="chip step-act" href="#calendar">Add our dates to your calendar</a></li>
         <li><b>Bring a friend</b><span>Invite one family you know. Every family is welcome, and the address is easy to remember: kensingtonaapac.org.</span><button type="button" class="chip step-act" data-share hidden>Share this page</button></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="block" id="about" aria-labelledby="about-h">
-    <div class="wrap">
-      <p class="eyebrow">About</p>
-      <h2 class="title" id="about-h">What AAPAC is</h2>
+      <div class="cols two wide" id="share">
+        <div>
+          <h3 class="fold-h" id="share-h">Tell us what you think, and how you would like to help</h3>
+          <p class="lede">One short form, about two minutes. Answer as much or as little as you like. We read every response, we never publish names, and we never name children.</p>
+          <p class="go"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScklE4NMaAyp9EZCpc3yJ_Gf9DlY2BzbIJt5dyBtTvbOxYHVw/viewform" target="_blank" rel="noopener">Open the form<span class="sr-only"> (opens in a new tab)</span></a></p>
+          <div class="contact">
+            <span>Prefer to write?</span>
+            <span class="mail"><a href="mailto:hello@kensingtonaapac.org" id="email-value">hello@kensingtonaapac.org</a><button class="copy" type="button" data-copy="email-value">Copy</button></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>What the form asks</h3>
+          <ol class="ask">
+            <li>What would make Black History Month meaningful for your child and for the school</li>
+            <li>How you would like to help: reading to a class, planning, setting up, sharing a skill or a story</li>
+            <li>When you are usually free</li>
+            <li>Anything else you want AAPAC to work on this year</li>
+          </ol>
+        </div>
+      </div>
+          </div>
+        </details>
+        <details class="fold" id="this-week">
+          <summary><h3 class="fold-t">This week’s update</h3><span class="fold-s">What we have been up to and what comes next.</span></summary>
+          <div class="fold-body">
+      <p class="fold-date">Week of November 30, 2026</p>
+      <p class="lede">We post a short update here each week so any family can see where things stand without having been in the room.</p>
+      <p class="print-row" hidden><button type="button" class="chip quiet" data-print>Print a one-page copy</button></p>
+      <div class="cols two wide">
+        <div>
+          <h3>What comes next</h3>
+          <ul class="plan">
+            <li><span class="tag">Mon, Dec 14</span><span class="what">Our first meeting with the principal</span><span class="why"><b>Why</b>West Contra Costa Unified asks each school’s AAPAC to meet through the year and advise the principal and the School Site Council. It gives families and the school a regular time to listen to one another and plan ahead. Kids can play in the kindergarten yard with a few parents watching, so more families can take part. We are building the agenda with Principal Jordan and will post it here, with a short summary within a week after.</span></li>
+            <li><span class="tag">Now through February</span><span class="what">Planning Black History Month</span><span class="why"><b>Why</b>Good guest readers, artists and assemblies book months ahead. We want February shaped by families, so we are asking for ideas first.</span></li>
+            <li><span class="tag">Ongoing</span><span class="what">Campus safety</span><span class="why"><b>Why</b>We are working with Principal Jordan, the district and other Kensington parents on next steps for a safe, welcoming campus.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>What we did</h3>
+          <ul class="did">
+            <li><span class="d">Dec 4</span><span>Principal Jordan invited every family of a Black or African American student to our December 14 meeting, and confirmed that kids can play in the kindergarten yard while we meet.</span></li>
+            <li><span class="d">Dec 4</span><span>Joined Principal Jordan and other parent leaders to plan the next steps in the school’s anti-racism work.</span></li>
+            <li><span class="d">Dec 2</span><span>Moved our family playdate to Monday, December 14, the same afternoon as our first meeting with the principal.</span></li>
+            <li><span class="d">Nov 30</span><span>The school’s weekly message invited families to our December 14 meeting.</span></li>
+            <li><span class="d">Nov 21</span><span>Opened a short form for Black History Month ideas and volunteers. <a href="#share">Share yours</a>.</span></li>
+            <li><span class="d">Nov 20</span><span>Families chose Monday, December 7 for our next playdate.</span></li>
+            <li><span class="d">Nov 19</span><span>Principal Jordan confirmed four AAPAC meetings for this school year.</span></li>
+            <li><span class="d">Nov 17</span><span>The district held a town hall on October’s incident and campus safety. <a href="https://www.youtube.com/watch?v=2A9MM5MDBXY" target="_blank" rel="noopener">Watch the recording<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
+            <li><span class="d">Nov 13</span><span>Students, families, neighbors and local leaders walked up the hill together for the Ruby Bridges Walk. <a href="#photos">See the photos</a>.</span></li>
+            <li><span class="d">Nov 12</span><span>Families took part in the community services district board meeting.</span></li>
+            <li><span class="d">Oct 23</span><span>Met with the district’s school climate team.</span></li>
+            <li><span class="d">Oct 21</span><span>Met with Principal Jordan and shared families’ questions.</span></li>
+            <li><span class="d">Oct 18</span><span>Marched in the Kensington Parade with our banner.</span></li>
+          </ul>
+        </div>
+      </div>
+          </div>
+        </details>
+        <details class="fold" id="about">
+          <summary><h3 class="fold-t">About AAPAC</h3><span class="fold-s">Who we are, our goals for the year and common questions.</span></summary>
+          <div class="fold-body">
       <p class="lede">AAPAC is Kensington Elementary’s African American Parent Advisory Council. It follows <a href="https://www.wccusd.net/departments-and-areas/office-of-african-american-student-achievement-oaasa/african-american-student-achievement/african-american-parent-advisory-council-aapac" target="_blank" rel="noopener">West Contra Costa Unified’s model<span class="sr-only"> (opens in a new tab)</span></a>: parents and caregivers, with school staff, who advise the principal and the School Site Council on how Black students are doing and what would help.</p>
       <div class="mission">
         <p class="mission-line"><span class="mission-label">Our mission</span>Kensington AAPAC works with families, the principal and the School Site Council so every Black student at Kensington is safe, welcome and supported to achieve at high levels.</p>
@@ -870,25 +913,22 @@ footer a { color: var(--on-deep); }
         </details>
 
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="help" aria-labelledby="help-h">
-    <div class="wrap">
-      <p class="eyebrow">Get help</p>
-      <h2 class="title" id="help-h">If something happens to your child</h2>
-      <p class="lede">Tell the principal, and let us know. We will help you think through next steps.</p>
+          </div>
+        </details>
+        <details class="fold" id="help">
+          <summary><h3 class="fold-t">If your child needs help</h3><span class="fold-s">Who to call, and how we can support you.</span></summary>
+          <div class="fold-body">
+      <p class="lede">Start with the principal, and let us know too. We are glad to help you think through next steps.</p>
       <ul class="help">
         <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6 2.6 19.6h18.8L12 3.6z"/><path d="M12 10v4.4"/><path d="M12 17.1v.1"/></svg><span><b>Someone is in danger</b><span>Emergency</span></span><a href="tel:911">Call&nbsp;911</a></li>
-        <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.2 3v5.3c0 4.6-3.1 8.3-7.2 9.7-4.1-1.4-7.2-5.1-7.2-9.7V6L12 3z"/></svg><span><b>Report a hate incident near school</b><span>Kensington Police, non-emergency</span></span><a href="tel:+15105257573">(510)&nbsp;525&#8209;7573</a></li>
-        <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.2" r="3"/><path d="M3.4 19.2c.7-3.3 3-5.1 5.6-5.1s4.9 1.8 5.6 5.1"/><circle cx="17.2" cy="9.4" r="2.4"/><path d="M16 14.3c2.6-.3 4.5 1.3 5 4.2"/></svg><span><b>Racial harassment or discrimination at school</b><span>WCCUSD Office of Educational Equity</span></span><a href="tel:+15102311118">(510)&nbsp;231&#8209;1118</a></li>
-        <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16"/><path d="M7.5 20h9"/><path d="M5 7.2h14"/><path d="M5 7.2 2.6 13a2.4 2.4 0 0 0 4.8 0L5 7.2z"/><path d="M19 7.2 16.6 13a2.4 2.4 0 0 0 4.8 0L19 7.2z"/></svg><span><b>Federal civil rights complaint about a school</b><span>U.S. Department of Education, Office for Civil Rights</span></span><a href="tel:+18004213481">(800)&nbsp;421&#8209;3481</a></li>
-        <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.8 11.2 12 4l8.2 7.2"/><path d="M6 9.6V20h12V9.6"/><path d="M10 20v-5.2h4V20"/></svg><span><b>Discrimination at work or in housing</b><span>California Civil Rights Department</span></span><a href="tel:+18008841684">(800)&nbsp;884&#8209;1684</a></li>
+        <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.2 3v5.3c0 4.6-3.1 8.3-7.2 9.7-4.1-1.4-7.2-5.1-7.2-9.7V6L12 3z"/></svg><span><b>Report an incident near school</b><span>Kensington Police, non-emergency</span></span><a href="tel:+15105257573">(510)&nbsp;525&#8209;7573</a></li>
+        <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.2" r="3"/><path d="M3.4 19.2c.7-3.3 3-5.1 5.6-5.1s4.9 1.8 5.6 5.1"/><circle cx="17.2" cy="9.4" r="2.4"/><path d="M16 14.3c2.6-.3 4.5 1.3 5 4.2"/></svg><span><b>A concern about bias or harassment at school</b><span>WCCUSD Office of Educational Equity</span></span><a href="tel:+15102311118">(510)&nbsp;231&#8209;1118</a></li>
+        <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16"/><path d="M7.5 20h9"/><path d="M5 7.2h14"/><path d="M5 7.2 2.6 13a2.4 2.4 0 0 0 4.8 0L5 7.2z"/><path d="M19 7.2 16.6 13a2.4 2.4 0 0 0 4.8 0L19 7.2z"/></svg><span><b>Civil rights help for students</b><span>U.S. Department of Education, Office for Civil Rights</span></span><a href="tel:+18004213481">(800)&nbsp;421&#8209;3481</a></li>
+        <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.8 11.2 12 4l8.2 7.2"/><path d="M6 9.6V20h12V9.6"/><path d="M10 20v-5.2h4V20"/></svg><span><b>Fair treatment at work or in housing</b><span>California Civil Rights Department</span></span><a href="tel:+18008841684">(800)&nbsp;884&#8209;1684</a></li>
         <li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.2s-7.4-4.5-7.4-10.3A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.4 2.7c0 5.8-7.4 10.3-7.4 10.3z"/></svg><span><b>Find local help and referrals</b><span>Free call, 24 hours a day</span></span><a href="tel:211">Call&nbsp;211</a></li>
       </ul>
-      <div class="card tip">
-        <h3>Do you know something about October 16 to 19?</h3>
-        <p>The investigation into the slur found on a school wall is still open. If you saw anything, heard someone talk about it, or have doorbell, home or car camera footage from Friday, October 16, through Monday morning, October 19, call Kensington Police at <a href="tel:+15105257573">(510)&nbsp;525&#8209;7573</a> and give Case No. 2026-0230. Tips can be anonymous.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -916,11 +956,11 @@ footer a { color: var(--on-deep); }
       <nav class="foot-col foot-nav" aria-label="On this site">
         <h2>On this site</h2>
         <ul>
-          <li><a href="#this-week">This week</a></li>
           <li><a href="#dates">Dates</a></li>
           <li><a href="#february">Black History Month</a></li>
-          <li><a href="#share">Share your ideas</a></li>
           <li><a href="#photos">Photos</a></li>
+          <li><a href="#share">Share your ideas</a></li>
+          <li><a href="#this-week">This week’s update</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#help">Get help</a></li>
         </ul>
@@ -930,8 +970,6 @@ footer a { color: var(--on-deep); }
         <ul>
           <li><a href="https://kensington.wccusd.net/" target="_blank" rel="noopener">Kensington Elementary<span class="sr-only"> (opens in a new tab)</span></a></li>
           <li><a href="https://www.wccusd.net/departments-and-areas/office-of-african-american-student-achievement-oaasa/african-american-student-achievement/african-american-parent-advisory-council-aapac" target="_blank" rel="noopener">WCCUSD’s AAPAC program<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="https://www.wccusd.net/about-us/our-board/our-board-home" target="_blank" rel="noopener">WCCUSD Board of Education<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="https://www.kppcsd.org/board-meetings" target="_blank" rel="noopener">Kensington Community Services District<span class="sr-only"> (opens in a new tab)</span></a></li>
           <li><a href="https://www.cde.ca.gov/eo/in/blackstudentachievement.asp" target="_blank" rel="noopener">California Black Student Achievement<span class="sr-only"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
@@ -994,6 +1032,33 @@ footer a { color: var(--on-deep); }
     set(false);
     btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
     ul.parentNode.insertBefore(btn, ul.nextSibling);
+  });
+  var folds = [].slice.call(document.querySelectorAll("details.fold"));
+  var openFor = function (hash) {
+    if (!hash || hash.length < 2) { return null; }
+    var t = null;
+    try { t = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+    var f = t && t.closest ? t.closest("details.fold") : null;
+    if (f && !f.open) { f.open = true; }
+    return f ? t : null;
+  };
+  var landed = openFor(location.hash);
+  if (landed) { requestAnimationFrame(function () { landed.scrollIntoView(); }); }
+  window.addEventListener("hashchange", function () { var t = openFor(location.hash); if (t) { t.scrollIntoView(); } });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) { openFor(a.getAttribute("href")); }
+  });
+  var wasOpen = null;
+  window.addEventListener("beforeprint", function () {
+    wasOpen = folds.map(function (f) { return f.open; });
+    var brief = document.documentElement.classList.contains("print-brief");
+    folds.forEach(function (f) { f.open = brief ? f.id === "this-week" : true; });
+  });
+  window.addEventListener("afterprint", function () {
+    if (!wasOpen) { return; }
+    folds.forEach(function (f, i) { f.open = wasOpen[i]; });
+    wasOpen = null;
   });
   var nav = document.querySelector(".masthead nav");
   if (nav) {
